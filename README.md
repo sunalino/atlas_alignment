@@ -1,4 +1,4 @@
-# Histology Cell Detection and Brain Atlas Registration
+# Automated Marmoset Atlas Registration and Cell Counting
 
 A pipeline for taking a large histology section image, detecting cells with Cellpose inside a user-defined tissue ROI, registering the section to a sagittal slice of a brain atlas (BMA 1 or BMA 2.0) with ANTs, and assigning every detected cell to an atlas region.
 
