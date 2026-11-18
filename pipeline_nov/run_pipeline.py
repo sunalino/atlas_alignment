@@ -70,9 +70,8 @@ HERE = Path(__file__).resolve().parent
 PAUSE = True
 
 
-# =========================================================
+
 # HELPERS
-# =========================================================
 def banner(text):
     """Print a section header between two rows of '=' characters."""
     print("\n" + "=" * 70)
@@ -156,9 +155,8 @@ def run_step(filename, params, label):
     return runpy.run_path(str(path), init_globals=params, run_name="__step__")
 
 
-# =========================================================
-# QC AFTER EACH STEP
-# =========================================================
+
+# Quality Control AFTER EACH STEP
 def qc_step0(ns, cfg):
     """Print the step-0 QC summary and return (candidates, {slice: matches})."""
     lo, hi = ns.get("threshold", cfg["slice_range"])
@@ -245,9 +243,8 @@ def qc_step2(ns):
     return dict(n_regions=n_regions, coverage=coverage, spill=spill, overlay=str(overlay))
 
 
-# =========================================================
+
 # MAIN
-# =========================================================
 def main():
     """Run step 0 -> QC gate -> step 1 -> QC gate -> step 2 -> QC."""
     global PAUSE
@@ -290,7 +287,7 @@ def main():
     banner(f"Atlas: {cfg['label']}   |   run: {args.run_name}")
     print(f"Histology: {args.histology}\nAtlas    : {cfg['atlas_path']}\nOutput   : {run_dir}")
 
-    # ---------------- step 0 ----------------
+    # Step 0: slice selection
     akaze, aff = {}, None
     if args.start_step == 0:
         saver.start(d0, "step0")
@@ -308,7 +305,7 @@ def main():
             candidates = json.load(f)
         print(f"Loaded step-0 candidates from disk: {candidates}")
 
-    # ---------------- step 1 ----------------
+    # Step 1: warp candidates
     if args.start_step <= 1:
         ans = ask("\n[QC gate] Enter = warp these candidates, or type slice numbers "
                   "(comma-separated) to use your own list, q = quit: ")
@@ -335,7 +332,7 @@ def main():
             ranked = json.load(f)
         print(f"Loaded step-1 results from disk: best slice {ranked[0]['index']}")
 
-    # ---------------- step 2 ----------------
+    # Step 2: quality control
     best = ranked[0]["index"]
     ans = ask(f"\n[QC gate] Enter = use best slice {best}, or type another slice from the "
               f"table, q = quit: ")

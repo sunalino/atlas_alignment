@@ -1,4 +1,3 @@
-# ---- notebook cell 1 ----
 import nibabel as nib
 import numpy as np
 import matplotlib.pyplot as plt
@@ -62,8 +61,7 @@ plt.imshow(atlas_draw)
 plt.title(f"{len(kp_atlas)} keypoints")
 plt.show()
 
-
-# ---- notebook cell 5 ----
+#iterating through protential slices
 i = 0
 for atlas in sag_slices:
     if i%10 == 0:
@@ -121,7 +119,7 @@ plt.title(f"Best Atlas Slice ({best})")
 plt.show()
 
 
-# ---- notebook cell 6 ----
+#Clipping scores to a range of slices that are likely to be relevant (e.g., 150-450) to avoid outliers
 #print(scores)
 #print(best)
 sorted_scores = sorted(enumerate(scores), key=lambda x: x[1], reverse=True)
@@ -144,7 +142,6 @@ for num, score in sorted_scores[:20]:
     plt.show()
 
 
-# ---- notebook cell 8 ----
 sum_slice_num =0
 for num, score in sorted_scores[:20]:
     sum_slice_num += num
@@ -155,7 +152,6 @@ top_twenty_filtered = [(num,score) for num, score in sorted_scores[:20] if num >
 print(top_twenty_filtered)
 
 
-# ---- notebook cell 9 ----
 top20 = sorted_scores[:35]
 slice_nums = np.array([num for num, _ in top20])
 mean = np.mean(slice_nums)
@@ -174,8 +170,6 @@ for num, score in filtered:
     plt.title(f"Atlas Slice ({num}) - Matches: {score}")
     plt.show()
 
-
-# ---- notebook cell 10 ----
 top_five = filtered
 five_mean = np.mean([num for num, _ in top_five])
 print(f"Mean slice number of top 5 matches: {five_mean}")
@@ -194,8 +188,7 @@ for num, score in top_five:
     plt.title(f"Atlas Slice ({num}) - Matches: {score} - 3D Slicer: {round(num *0.03994 - 13.54, 4)}mm")
     plt.show()
 
-
-# ---- notebook cell 11 ----
+#json saved output
 candidates = [idx for idx, _ in top_five]
 with open(os.path.join(outdir, "candidates.json"), "w") as f:
     json.dump(candidates, f, indent=2)

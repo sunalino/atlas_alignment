@@ -175,7 +175,6 @@ max_mm = 15.0
 num_slices = 300
 
 for result in best:
-
     idx = result["index"]
     score = result["score"]
     warped = result["warped_atlas"]
