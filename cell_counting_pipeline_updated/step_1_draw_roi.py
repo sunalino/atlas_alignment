@@ -35,7 +35,7 @@ SIMPLIFY_TOL = 4        # ds pixels; larger = fewer vertices
 
 
 def auto_tissue_polygon(img):
-    gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY) if img.ndim == 3 else img
+    gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY) if img.ndim == 3 else img  ##converts to greyscale and blur
     gray = filters.gaussian(gray.astype(float), sigma=BLUR_SIGMA)
     mask = gray > filters.threshold_otsu(gray)
     # Tissue should be the minority class: if most border pixels are "on", invert
